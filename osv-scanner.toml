@@ -70,3 +70,18 @@ reason = "tmp@0.0.33, dev-only via @anthropic-ai/mcpb -> @inquirer/editor; only 
 id = "GHSA-mrhx-c7xc-m3w5"
 ignoreUntil = 2027-02-28
 reason = "zod@3.25.76, dev-only via @anthropic-ai/mcpb (2.1.2, latest, requires zod ^3; the fix is only in zod 4.6.6). mcpb uses it to validate this repo's own manifest.json in 'npm run pack'; no untrusted input. The server uses zod 4. Remove once mcpb supports zod 4."
+
+[[IgnoredVulns]]
+id = "GHSA-85hq-9rm8-3w8q"
+ignoreUntil = 2027-02-28
+reason = "protobufjs@5.0.3 (anylist-js). Malformed input decoded across field boundaries; only data from www.anylist.com over TLS is decoded. Fix = port anylist-js to protobufjs 7."
+
+[[IgnoredVulns]]
+id = "GHSA-vr58-973w-rrxh"
+ignoreUntil = 2027-02-28
+reason = "protobufjs@5.0.3 (anylist-js). Recursion in Any.fromObject, which 5.0.3 doesn't have; our definitions don't use google.protobuf.Any either. Fix = port anylist-js to protobufjs 7."
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-02-28
+reason = "glob@7.2.3, only via protobufjs@5.0.3, which loads it only in its pbjs CLI (never run here) and doesn't use the affected 'ignore' option. Fix = port anylist-js to protobufjs 7."
